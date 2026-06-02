@@ -1,0 +1,9 @@
+{
+  "name": "jangheung-water-balloon-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "민재가 뿌리는 물풍선을 피해라 게임",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

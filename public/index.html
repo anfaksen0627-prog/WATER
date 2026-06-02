@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>민재의 물풍선 소나기를 피해라!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="min-h-screen overflow-hidden">
+      <section class="relative flex min-h-screen flex-col bg-[linear-gradient(180deg,#e8fbff_0%,#b9eff8_46%,#fff6b8_100%)] text-slate-900">
+        <div class="sun-glow"></div>
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+
+        <header class="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.25em] text-cyan-700">Jangheung Water Festival</p>
+            <h1 class="game-title mt-1 text-3xl sm:text-5xl">민재의 물풍선 소나기를 피해라!</h1>
+          </div>
+          <div class="flex items-center gap-2 rounded-full border border-white/70 bg-white/55 px-4 py-2 text-sm font-bold text-sky-900 shadow-sm backdrop-blur">
+            <span class="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.9)]"></span>
+            장흥 물축제 홍보 미니게임
+          </div>
+        </header>
+
+        <div class="relative z-10 mx-auto grid w-full max-w-7xl flex-1 gap-5 px-5 pb-6 sm:px-8 lg:grid-cols-[1fr_340px]">
+          <section class="game-shell relative min-h-[560px] overflow-hidden rounded-[8px] border border-white/70 bg-sky-950 shadow-2xl shadow-cyan-900/20">
+            <video id="webcam" class="absolute inset-0 h-full w-full scale-x-[-1] object-cover opacity-85" autoplay playsinline muted></video>
+            <canvas id="gameCanvas" class="absolute inset-0 h-full w-full"></canvas>
+
+            <div id="loadingLayer" class="absolute inset-0 z-20 grid place-items-center bg-cyan-950/72 px-6 text-center text-white backdrop-blur-sm">
+              <div class="max-w-md">
+                <div class="mx-auto mb-5 h-16 w-16 animate-bounce rounded-full bg-cyan-300 shadow-[0_18px_40px_rgba(34,211,238,.45)]"></div>
+                <p id="loadingText" class="text-xl font-black">카메라와 얼굴 인식 엔진을 준비하는 중...</p>
+                <p class="mt-3 text-sm leading-6 text-cyan-50/85">시작 후 코끝에 표시되는 물방울 커서를 움직여 물풍선을 피해보세요.</p>
+              </div>
+            </div>
+
+            <div id="messageLayer" class="pointer-events-none absolute inset-x-0 top-5 z-10 flex justify-center px-4">
+              <div id="roundMessage" class="hidden rounded-full border border-white/70 bg-white/80 px-5 py-3 text-center text-base font-black text-sky-950 shadow-lg backdrop-blur"></div>
+            </div>
+
+            <button id="quickStartButton" class="absolute bottom-5 left-5 z-10 rounded-[8px] bg-cyan-400 px-5 py-3 text-sm font-black text-sky-950 shadow-lg shadow-cyan-950/20 transition hover:bg-cyan-300">
+              바로 시작
+            </button>
+          </section>
+
+          <aside class="relative grid content-start gap-4">
+            <div class="rounded-[8px] border border-white/80 bg-white/65 p-5 shadow-xl shadow-cyan-900/10 backdrop-blur">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="stat-tile">
+                  <span>점수</span>
+                  <strong id="score">0</strong>
+                </div>
+                <div class="stat-tile">
+                  <span>최고</span>
+                  <strong id="bestScore">0</strong>
+                </div>
+                <div class="stat-tile">
+                  <span>남은 생명</span>
+                  <strong id="lives">3</strong>
+                </div>
+                <div class="stat-tile">
+                  <span>단계</span>
+                  <strong id="level">1</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-[8px] border border-white/80 bg-white/65 p-5 shadow-xl shadow-cyan-900/10 backdrop-blur">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <h2 class="text-lg font-black text-sky-950">게임 설정</h2>
+                <span id="trackingBadge" class="rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-800">대기</span>
+              </div>
+              <label class="block text-sm font-bold text-sky-900" for="difficulty">난이도</label>
+              <select id="difficulty" class="mt-2 w-full rounded-[8px] border border-cyan-200 bg-white px-3 py-2 font-bold text-sky-950 outline-none focus:border-cyan-500">
+                <option value="easy">시원한 물놀이</option>
+                <option value="normal" selected>축제 현장</option>
+                <option value="hard">물풍선 폭우</option>
+              </select>
+              <div class="mt-4 grid grid-cols-2 gap-3">
+                <button id="startButton" class="control-button bg-cyan-500 text-white hover:bg-cyan-600">시작</button>
+                <button id="resetButton" class="control-button bg-sky-950 text-white hover:bg-sky-800">초기화</button>
+              </div>
+            </div>
+
+            <div class="rounded-[8px] border border-white/80 bg-white/65 p-5 shadow-xl shadow-cyan-900/10 backdrop-blur">
+              <h2 class="text-lg font-black text-sky-950">장흥 물축제 미션</h2>
+              <ul class="mt-3 space-y-3 text-sm font-semibold leading-6 text-sky-900">
+                <li>코끝 물방울을 물풍선과 부딪히지 않게 움직이세요.</li>
+                <li>연속 회피에 성공하면 축제 콤보 점수가 올라갑니다.</li>
+                <li>표고버섯을 먹으면 생명이 하나 늘어납니다.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
